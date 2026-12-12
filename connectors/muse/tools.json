@@ -1,0 +1,126 @@
+{
+  "tools": [
+    {
+      "name": "find_coffees",
+      "title": "Find coffees",
+      "description": "Search active coffee listings, newest catalog additions first. Combine any filters. Omit tier to include untiered roasters. Follow next_cursor for more. If search_incomplete is true, continue with next_cursor before concluding there are no matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "description": "Effective Every Coffee house roaster tier (1, 2, or 3).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "tasting_note": {
+            "description": "One explicit tasting note or flavor family, such as strawberry or orange.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "origin": {
+            "description": "Growing country or region, such as Ethiopia or Huila.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "process": {
+            "description": "Processing method, such as washed, natural, or anaerobic.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "roaster": {
+            "description": "All or part of a roaster name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "description": "All or part of a coffee name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "availability": {
+            "description": "Latest catalog stock observation. Use in_stock when the user asks for available coffees.",
+            "type": "string",
+            "enum": [
+              "in_stock",
+              "sold_out",
+              "unknown"
+            ]
+          },
+          "limit": {
+            "description": "Number of results, default 8.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "cursor": {
+            "description": "Use next_cursor with the same search filters for more results.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_coffee",
+      "title": "Get coffee details",
+      "description": "Look up one active coffee by the product ID returned from find_coffees, including its current catalog stock observation and merchant link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Coffee ID returned by find_coffees."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      }
+    }
+  ]
+}

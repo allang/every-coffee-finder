@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "every-coffee": {
+      "type": "http",
+      "url": "https://everycoffee-finder.vercel.app/mcp/claude"
+    }
+  }
+}

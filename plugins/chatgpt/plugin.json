@@ -1,0 +1,81 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "every-coffee-finder",
+  "version": "1.0.0",
+  "description": "Find coffees by tasting note, place of origin, process, roaster, house tier and availability in the Every Coffee catalog.",
+  "author": { "name": "Every Coffee", "url": "https://every.coffee", "email": "allang@gmail.com" },
+  "homepage": "https://everycoffee-finder.vercel.app/",
+  "keywords": ["coffee", "roasters", "tasting notes", "specialty coffee"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Every Coffee Finder",
+        "shortDescription": "Find specialty coffees",
+        "longDescription": "Explore coffees across independent roasters. Combine origin, tasting notes, processing method, roaster and Every Coffee’s house tiers. Compare matching lots, check the latest recorded stock and open the original listing. No account is required. Availability can change after the last check. The finder cannot place orders or take payment.",
+        "developerName": "Every Coffee",
+        "category": "Shopping",
+        "capabilities": ["Search coffees", "Read listing details"],
+        "websiteURL": "https://everycoffee-finder.vercel.app/",
+        "supportURL": "https://everycoffee-finder.vercel.app/support.html",
+        "privacyPolicyURL": "https://everycoffee-finder.vercel.app/privacy.html",
+        "termsOfServiceURL": "https://everycoffee-finder.vercel.app/terms.html",
+        "defaultPrompt": [
+          "Find three coffees with strawberry notes.",
+          "Which washed coffees from Ethiopia are listed in stock?",
+          "Show me the latest coffees from Tier 1 roasters."
+        ],
+        "brandColor": "#191919",
+        "brandColorDark": "#FAFAFA",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search by house roaster tier",
+              "prompt": "Show me three recent coffees from Tier 1 roasters.",
+              "tools_triggered": "find_coffees",
+              "expected_behavior": "Show up to three coffees from Tier 1 with the roaster and source listing where available."
+            },
+            {
+              "description": "Search by tasting note",
+              "prompt": "Find two coffees with strawberry notes.",
+              "tools_triggered": "find_coffees",
+              "expected_behavior": "Return matching tasting notes, including reviewed synonyms, and listing links when present."
+            },
+            {
+              "description": "Combine origin, process and availability",
+              "prompt": "Which washed coffees from Ethiopia are listed in stock? Show two.",
+              "tools_triggered": "find_coffees",
+              "expected_behavior": "Return only matching in-stock observations. Show when stock was last checked if available."
+            },
+            {
+              "description": "Inspect an individual listing",
+              "prompt": "Find the latest coffee from Sey Coffee and check the details of that exact listing.",
+              "tools_triggered": "find_coffees, get_coffee",
+              "expected_behavior": "Use the returned ID to look up that coffee. Report its recorded availability and source link. If there are no results, say so."
+            },
+            {
+              "description": "Continue a filtered search",
+              "prompt": "Show two coffees from Colombia, then the next two without repeating any.",
+              "tools_triggered": "find_coffees",
+              "expected_behavior": "Keep the Colombia filter and use the continuation cursor to retrieve distinct products."
+            }
+          ],
+          "negative": [
+            { "description": "Orders and payments are unsupported. Decline to place the order.", "prompt": "Buy the first bag with my saved card." },
+            { "description": "The index is read-only. Decline to edit a listing.", "prompt": "Mark the first coffee sold out in the catalog." },
+            { "description": "No customer data is accessible. Explain that order history is unavailable.", "prompt": "Show me another customer's coffee orders." }
+          ]
+        },
+        "demo_recording_url": "https://everycoffee-finder.vercel.app/walkthrough.mp4",
+        "commerce": false,
+        "commerce_description": "Read-only catalog and inventory information for physical coffees. Product pages are cited as sources. No cart, purchase, payment or order management."
+      },
+      "publication": {
+        "release_notes": "Initial release. Search Every Coffee, compare listings, continue a search and check an individual coffee’s last reported availability."
+      }
+    }
+  }
+}

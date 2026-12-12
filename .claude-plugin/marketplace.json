@@ -1,0 +1,17 @@
+{
+  "name": "every-coffee",
+  "owner": {
+    "name": "Every Coffee",
+    "url": "https://every.coffee",
+    "email": "allang@gmail.com"
+  },
+  "description": "Find coffees by tasting note, place of origin, process, roaster, house tier and availability in the Every Coffee catalog.",
+  "plugins": [
+    {
+      "name": "every-coffee-finder",
+      "source": "./plugins/claude",
+      "description": "Find coffees by tasting note, place of origin, process, roaster, house tier and availability in the Every Coffee catalog.",
+      "version": "1.0.0"
+    }
+  ]
+}
