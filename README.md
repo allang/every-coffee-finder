@@ -39,4 +39,4 @@ These are direct distribution instructions. Platform directory approval and
 visibility are separate. See [releases](https://github.com/allang/every-coffee-finder/releases)
 for packages and [Every Coffee](https://every.coffee) for the website.
 
-[Reference](https://everycoffee-finder.vercel.app/tools.html) · [Privacy](https://everycoffee-finder.vercel.app/privacy.html) · [Terms](https://everycoffee-finder.vercel.app/terms.html) · [Support](https://everycoffee-finder.vercel.app/support.html)
+[Reference](https://every.coffee/chatgpt/tools) · [Privacy](https://every.coffee/chatgpt/privacy) · [Terms](https://every.coffee/chatgpt/terms) · [Support](https://every.coffee/chatgpt/support)

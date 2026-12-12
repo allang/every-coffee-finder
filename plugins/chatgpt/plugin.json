@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "every-coffee-finder",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Find coffees by tasting note, place of origin, process, roaster, house tier and availability in the Every Coffee catalog.",
   "author": { "name": "Every Coffee", "url": "https://every.coffee", "email": "allang@gmail.com" },
-  "homepage": "https://everycoffee-finder.vercel.app/",
+  "homepage": "https://every.coffee/",
   "keywords": ["coffee", "roasters", "tasting notes", "specialty coffee"],
   "extensions": {
     "com.openai": {
@@ -15,10 +15,10 @@
         "developerName": "Every Coffee",
         "category": "Other",
         "capabilities": ["Search coffees", "Read listing details"],
-        "websiteURL": "https://everycoffee-finder.vercel.app/",
-        "supportURL": "https://everycoffee-finder.vercel.app/support.html",
-        "privacyPolicyURL": "https://everycoffee-finder.vercel.app/privacy.html",
-        "termsOfServiceURL": "https://everycoffee-finder.vercel.app/terms.html",
+        "websiteURL": "https://every.coffee/",
+        "supportURL": "https://every.coffee/chatgpt/support",
+        "privacyPolicyURL": "https://every.coffee/chatgpt/privacy",
+        "termsOfServiceURL": "https://every.coffee/chatgpt/terms",
         "defaultPrompt": [
           "Find three coffees with strawberry notes.",
           "Which washed coffees from Ethiopia are listed in stock?",
@@ -69,12 +69,12 @@
             { "description": "No customer data is accessible. Explain that order history is unavailable.", "prompt": "Show me another customer's coffee orders." }
           ]
         },
-        "demo_recording_url": "https://everycoffee-finder.vercel.app/walkthrough.mp4",
+        "demo_recording_url": "https://every.coffee/chatgpt/walkthrough.mp4",
         "commerce": false,
         "commerce_description": "Read-only catalog and inventory information for physical coffees. Product pages are cited as sources. No cart, purchase, payment or order management."
       },
       "publication": {
-        "release_notes": "Updated the display name to Every Coffee and added the blue EC logo. The read-only coffee search and listing details are unchanged."
+        "release_notes": "Added a high-resolution coffee bean icon and moved the website, support, privacy and terms links to every.coffee. The read-only coffee search is unchanged."
       }
     }
   }
