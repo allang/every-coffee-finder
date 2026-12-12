@@ -1,6 +1,6 @@
 ---
 name: find-coffee
-description: Use Every Coffee Finder to find coffees by house roaster tier, tasting note, origin, process, stock, name, or roaster and to look up a specific result.
+description: Search Every Coffee for coffees by house roaster tier, tasting note, origin, process, stock, name, or roaster and to look up a specific result.
 ---
 
 Use find_coffees with the filters the person requested. Tier is the roaster's Every Coffee house tier. Origin describes where the coffee was grown. For an availability request, use in_stock and give the time the catalog last checked it when freshness matters.

@@ -1,8 +1,8 @@
-# Every Coffee Finder
+# Every Coffee
 
 Search a live catalog of specialty coffees across roasters. Explore tasting notes,
 processing methods, origins, house tiers and stock. Look up individual lots or
-continue a search. The finder is free and read-only. It cannot place orders,
+continue a search. The plugin is free and read-only. It cannot place orders,
 take payments, modify listings or access personal accounts.
 
 Try “Show three coffees with strawberry notes” or “Find two washed coffees

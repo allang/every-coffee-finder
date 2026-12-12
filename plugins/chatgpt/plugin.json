@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "every-coffee-finder",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Find coffees by tasting note, place of origin, process, roaster, house tier and availability in the Every Coffee catalog.",
   "author": { "name": "Every Coffee", "url": "https://every.coffee", "email": "allang@gmail.com" },
   "homepage": "https://everycoffee-finder.vercel.app/",
@@ -9,9 +9,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Every Coffee Finder",
+        "displayName": "Every Coffee",
         "shortDescription": "Find specialty coffees",
-        "longDescription": "Explore coffees across independent roasters. Combine origin, tasting notes, processing method, roaster and Every Coffee’s house tiers. Compare matching lots, check the latest recorded stock and open the original listing. No account is required. Availability can change after the last check. The finder cannot place orders or take payment.",
+        "longDescription": "Explore coffees across independent roasters. Combine origin, tasting notes, processing method, roaster and Every Coffee’s house tiers. Compare matching lots, check the latest recorded stock and open the original listing. No account is required. Availability can change after the last check. Every Coffee cannot place orders or take payment.",
         "developerName": "Every Coffee",
         "category": "Other",
         "capabilities": ["Search coffees", "Read listing details"],
@@ -24,8 +24,8 @@
           "Which washed coffees from Ethiopia are listed in stock?",
           "Show me the latest coffees from Tier 1 roasters."
         ],
-        "brandColor": "#191919",
-        "brandColorDark": "#FAFAFA",
+        "brandColor": "#000000",
+        "brandColorDark": "#92CCFE",
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
       },
@@ -74,7 +74,7 @@
         "commerce_description": "Read-only catalog and inventory information for physical coffees. Product pages are cited as sources. No cart, purchase, payment or order management."
       },
       "publication": {
-        "release_notes": "Initial release. Search Every Coffee, compare listings, continue a search and check an individual coffee’s last reported availability."
+        "release_notes": "Updated the display name to Every Coffee and added the blue EC logo. The read-only coffee search and listing details are unchanged."
       }
     }
   }
